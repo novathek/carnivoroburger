@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@keyframes flicker {
+  0%,100%{opacity:1} 92%{opacity:1} 93%{opacity:.7} 94%{opacity:1} 97%{opacity:.8} 98%{opacity:1}
+}
+@keyframes ember-float {
+  0%{transform:translateY(0) translateX(0) scale(1);opacity:.9}
+  50%{transform:translateY(-60px) translateX(10px) scale(.6);opacity:.5}
+  100%{transform:translateY(-120px) translateX(-5px) scale(.2);opacity:0}
+}
+@keyframes logo-in {
+  0%{opacity:0;transform:scale(.7) translateY(-30px)}
+  60%{transform:scale(1.05) translateY(0)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+
+/* --- ANIMACIONES ENTRADA --- */
+@keyframes section-enter {
+  0%{opacity:0;transform:translateY(40px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+/* --- ANIMACIONES SALIDA --- */
+@keyframes section-exit-down {
+  0%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(40px)}
+}
+@keyframes section-exit-up {
+  0%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-40px)}
+}
+
+@keyframes item-enter {
+  0%{opacity:0;transform:translateX(-24px)}
+  100%{opacity:1;transform:translateX(0)}
+}
+@keyframes item-exit {
+  0%{opacity:1;transform:translateX(0)}
+  100%{opacity:0;transform:translateX(-24px)}
+}
+
+@keyframes price-pop {
+  0%{transform:scale(0.5);opacity:0}
+  70%{transform:scale(1.15)}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes price-exit {
+  0%{transform:scale(1);opacity:1}
+  100%{transform:scale(0.5);opacity:0}
+}
+
+@keyframes underline-grow {
+  0%{width:0}
+  100%{width:100%}
+}
+@keyframes underline-shrink {
+  0%{width:100%}
+  100%{width:0}
+}
+
+@keyframes pulse-ring {
+  0%{box-shadow:0 0 0 0 rgba(227,30,36,0.6)}
+  70%{box-shadow:0 0 0 10px rgba(227,30,36,0)}
+  100%{box-shadow:0 0 0 0 rgba(227,30,36,0)}
+}
+@keyframes dot-march {
+  0%{background-position:0 0}
+  100%{background-position:40px 0}
+}
+@keyframes smoke-rise {
+  0%{opacity:0;transform:translateY(0) scaleX(1)}
+  30%{opacity:.15}
+  100%{opacity:0;transform:translateY(-80px) scaleX(2.5)}
+}
+@keyframes fire-wobble {
+  0%,100%{transform:scaleX(1) scaleY(1)}
+  25%{transform:scaleX(.92) scaleY(1.06)}
+  75%{transform:scaleX(1.06) scaleY(.95)}
+}
+@keyframes grill-scan {
+  0%{top:0%;opacity:.8}
+  100%{top:100%;opacity:0}
+}
+@keyframes watermark-breathe {
+  0%,100%{opacity:.05}
+  50%{opacity:.09}
+}
+@keyframes shine-sweep {
+  0%{left:-100%}
+  100%{left:200%}
+}
+
+.watermark-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 140%;
+  opacity: .05;
+  pointer-events: none;
+  z-index: 0;
+  animation: watermark-breathe 4s ease-in-out infinite;
+}
+
+.embers {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.ember {
+  position: absolute;
+  border-radius: 50%;
+  background: #E31E24;
+  animation: ember-float linear infinite;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  position: relative;
+  z-index: 10;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 64px;
+  animation: logo-in .9s cubic-bezier(.22,1,.36,1) both;
+}
+header img {
+  width: 240px;
+  height: auto;
+  animation: flicker 8s ease-in-out infinite 2s;
+  filter: drop-shadow(0 0 24px rgba(227,30,36,.5));
+}
+
+/* ---- SECCIÓN BASE ---- */
+.section {
+  margin-bottom: 64px;
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: opacity, transform;
+}
+
+/* Estados de animación */
+.section.entering {
+  animation: section-enter .7s cubic-bezier(.22,1,.36,1) both;
+}
+.section.exiting-down {
+  animation: section-exit-down .45s cubic-bezier(.55,0,1,.45) both;
+}
+.section.exiting-up {
+  animation: section-exit-up .45s cubic-bezier(.55,0,1,.45) both;
+}
+
+.section-title-wrap {
+  margin-bottom: 32px;
+  position: relative;
+  display: inline-block;
+}
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #E31E24;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  display: block;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  height: 2.5px;
+  background: #E31E24;
+  margin-top: 4px;
+  width: 0;
+}
+.section.entering .section-title::after {
+  animation: underline-grow .8s cubic-bezier(.22,1,.36,1) forwards;
+}
+.section.exiting-down .section-title::after,
+.section.exiting-up .section-title::after {
+  animation: underline-shrink .45s cubic-bezier(.55,0,1,.45) forwards;
+  width: 100%;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ---- ITEMS ---- */
+.item {
+  opacity: 0;
+  transform: translateX(-24px);
+  will-change: opacity, transform;
+}
+.item.entering {
+  animation: item-enter .5s cubic-bezier(.22,1,.36,1) both;
+}
+.item.exiting {
+  animation: item-exit .35s cubic-bezier(.55,0,1,.45) both;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 6px;
+}
+.item-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #E31E24;
+  text-transform: uppercase;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.item-name::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60px; height: 100%;
+  background: linear-gradient(90deg,transparent,rgba(227,30,36,.25),transparent);
+  animation: shine-sweep 3s ease infinite;
+}
+
+.dots {
+  flex: 1;
+  height: 2px;
+  margin: 0 12px;
+  background-image: repeating-linear-gradient(90deg, rgba(29,78,216,.55) 0px, rgba(29,78,216,.55) 4px, transparent 4px, transparent 10px);
+  background-size: 14px 2px;
+  animation: dot-march .8s linear infinite;
+  align-self: center;
+}
+
+.price {
+  border: 1.5px solid #E31E24;
+  border-radius: 9999px;
+  padding: 3px 14px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  min-width: 80px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  position: relative;
+}
+.item.entering .price {
+  animation: price-pop .4s cubic-bezier(.22,1,.36,1) both;
+}
+.item.exiting .price {
+  animation: price-exit .35s cubic-bezier(.55,0,1,.45) both;
+}
+.price:hover {
+  animation: pulse-ring 1s ease infinite !important;
+  background: #E31E24;
+  cursor: default;
+}
+
+.item-desc {
+  font-size: .85rem;
+  line-height: 1.6;
+  color: #bbb;
+}
+
+.divider-extras {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+
+.footer-note {
+  margin-top: 24px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: .8rem;
+  color: #E31E24;
+  position: relative;
+}
+.footer-note-sub {
+  text-align: center;
+  font-size: .75rem;
+  font-style: italic;
+  color: rgba(255,255,255,.55);
+  margin-top: 4px;
+}
+
+.fire-icon {
+  display: inline-block;
+  font-size: 1.2rem;
+  animation: fire-wobble 1.4s ease-in-out infinite;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.grill-line-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 2.5px;
+  background: rgba(227,30,36,.18);
+  border-radius: 2px;
+  margin-top: 4px;
+}
+.grill-scan-light {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #E31E24, transparent);
+  animation: grill-scan 2s ease-in-out infinite alternate;
+}
+
+footer {
+  text-align: center;
+  padding-bottom: 32px;
+  opacity: .4;
+  animation: section-enter 1s .8s both;
+}
+footer p {
+  font-family: 'Oswald', sans-serif;
+  font-style: italic;
+  letter-spacing: .2em;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<img class="watermark-bg" src="carnivoro.webp" alt=""/>
+
+<div class="embers" id="embers"></div>
+
+<div class="wrap">
+
+<header>
+  <img src="carnivoro.webp" alt="Carnívoro"/>
+</header>
+
+<!-- ZAPPING -->
+<section class="section" data-delay="0">
+  <div class="section-title-wrap">
+    <span class="section-title">🔥 ZAPPING</span>
+    <div class="grill-line-wrap"><div class="grill-scan-light"></div></div>
+  </div>
+  <div class="items">
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Zapping Clásica</span>
+        <span class="dots"></span>
+        <span class="price">$9.000</span>
+      </div>
+      <p class="item-desc">Pan de zapping, blend de carne, lechuga, tomate y mayonesa de la casa.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Zapping Especial</span>
+        <span class="dots"></span>
+        <span class="price">$10.000</span>
+      </div>
+      <p class="item-desc">Pan de zapping, blend de carne, queso dambo, jamón, tomate, lechuga, huevo y mayonesa de la casa.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Zapping Cheddar y Panceta</span>
+        <span class="dots"></span>
+        <span class="price">$11.000</span>
+      </div>
+      <p class="item-desc">Pan de zapping, blend de carne, queso cheddar, cebolla caramelizada, panceta y mayonesa de la casa.</p>
+    </div>
+    <div class="divider-extras">
+      <div class="item" style="margin-bottom:12px">
+        <div class="item-row">
+          <span class="item-name" style="font-size:1.1rem">Adicional de carne Zapping</span>
+          <span class="dots"></span>
+          <span class="price">$3.500</span>
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-row">
+          <span class="item-name" style="font-size:1.1rem">Adicional de carne Burger/Paty</span>
+          <span class="dots"></span>
+          <span class="price">$2.000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="footer-note">🥔 Todas las Zapping llevan papas</p>
+</section>
+
+<!-- PATY -->
+<section class="section" data-delay="100">
+  <div class="section-title-wrap">
+    <span class="section-title">🍔 PATY</span>
+    <div class="grill-line-wrap"><div class="grill-scan-light"></div></div>
+  </div>
+  <div class="items">
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Paty Clásica</span>
+        <span class="dots"></span>
+        <span class="price">$4.500</span>
+      </div>
+      <p class="item-desc">Pan, medallón carne, queso dambo, lechuga, tomate y mayonesa de la casa.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Paty Especial</span>
+        <span class="dots"></span>
+        <span class="price">$5.500</span>
+      </div>
+      <p class="item-desc">Pan, medallón carne, queso dambo, jamón, tomate, lechuga, huevo y mayonesa de la casa.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Paty Cheddar y Panceta</span>
+        <span class="dots"></span>
+        <span class="price">$6.000</span>
+      </div>
+      <p class="item-desc">Pan, medallón carne, queso cheddar, panceta y mayonesa de la casa.</p>
+    </div>
+    <div class="divider-extras">
+      <div class="item">
+        <div class="item-row">
+          <span class="item-name" style="font-size:1.1rem">Adicional medallón de carne Paty</span>
+          <span class="dots"></span>
+          <span class="price">$1.000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="footer-note">🥔 Todas las Patys llevan papas</p>
+</section>
+
+<!-- BURGER -->
+<section class="section" data-delay="200">
+  <div class="section-title-wrap">
+    <span class="section-title">🥩 BURGER</span>
+    <div class="grill-line-wrap"><div class="grill-scan-light"></div></div>
+  </div>
+  <div class="items">
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Burger Clásica</span>
+        <span class="dots"></span>
+        <span class="price">$6.000</span>
+      </div>
+      <p class="item-desc">Pan de papa, blend de carne, queso dambo, mayonesa de la casa.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Burger Especial</span>
+        <span class="dots"></span>
+        <span class="price">$7.000</span>
+      </div>
+      <p class="item-desc">Pan de papa, blend de carne, queso dambo, jamón, tomate, lechuga, huevo y mayonesa de la casa.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Burger Cheddar y Panceta</span>
+        <span class="dots"></span>
+        <span class="price">$7.500</span>
+      </div>
+      <p class="item-desc">Pan de papa, blend de carne, queso cheddar, cebolla caramelizada, panceta ahumada y mayonesa de la casa.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Burger Puta Pario 🌶️</span>
+        <span class="dots"></span>
+        <span class="price">$10.000</span>
+      </div>
+      <p class="item-desc">Pan de papa, blend de carne picante, queso dambo, ajíes en vinagre, takis fuego y salsa alioli.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Burger Blue</span>
+        <span class="dots"></span>
+        <span class="price">$10.000</span>
+      </div>
+      <p class="item-desc">Pan de papa, blend de carne, queso roquefort, repollo morado encurtido, pimientos asados y salsa blue.</p>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name">Burger Argenta 🇦🇷</span>
+        <span class="dots"></span>
+        <span class="price">$10.000</span>
+      </div>
+      <p class="item-desc">Pan de papa, blend de chorizo, queso provoleta, salsa criolla, chimichurri y mayonesa de palta.</p>
+    </div>
+  </div>
+  <p class="footer-note">🥔 Todas las Burgers llevan papas o nachos</p>
+  <p class="footer-note-sub">Indicá cuál preferís</p>
+</section>
+
+<!-- PAPAS -->
+<section class="section" data-delay="300">
+  <div class="section-title-wrap">
+    <span class="section-title">🍟 PAPAS</span>
+    <div class="grill-line-wrap"><div class="grill-scan-light"></div></div>
+  </div>
+  <div class="items">
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name" style="font-size:1.1rem">Bandeja de Papas Fritas</span>
+        <span class="dots"></span>
+        <span class="price">$2.500</span>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name" style="font-size:1.1rem">Papas con Cheddar y Panceta</span>
+        <span class="dots"></span>
+        <span class="price">$3.500</span>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name" style="font-size:1.1rem">Papas con Roquefort y Repollo Encurtido</span>
+        <span class="dots"></span>
+        <span class="price">$3.500</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEBIDAS -->
+<section class="section" data-delay="400">
+  <div class="section-title-wrap">
+    <span class="section-title">🥤 BEBIDAS</span>
+    <div class="grill-line-wrap"><div class="grill-scan-light"></div></div>
+  </div>
+  <div class="items">
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name" style="font-size:1.1rem">Coca Cola 375ml</span>
+        <span class="dots"></span>
+        <span class="price">$1.500</span>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name" style="font-size:1.1rem">Fanta 375ml</span>
+        <span class="dots"></span>
+        <span class="price">$1.500</span>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-row">
+        <span class="item-name" style="font-size:1.1rem">Sprite 375ml</span>
+        <span class="dots"></span>
+        <span class="price">$1.500</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Carnívoro</p>
+</footer>
+
+</div>
+
+<script>
+/* ---- EMBERS ---- */
+const emberContainer = document.getElementById('embers');
+function spawnEmber() {
+  const e = document.createElement('div');
+  e.className = 'ember';
+  const size = Math.random() * 4 + 2;
+  e.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    bottom:${Math.random()*30}%;
+    animation-duration:${Math.random()*3+2}s;
+    animation-delay:${Math.random()*2}s;
+    opacity:${Math.random()*.8+.2};
+    background:${Math.random()>.5?'#E31E24':'#ff7a00'};
+    box-shadow:0 0 ${size*2}px ${Math.random()>.5?'#E31E24':'#ff7a00'};
+  `;
+  emberContainer.appendChild(e);
+  setTimeout(()=>e.remove(), 5000);
+}
+setInterval(spawnEmber, 200);
+for(let i=0;i<8;i++) setTimeout(spawnEmber, i*150);
+
+/* ---- SCROLL ANIMATIONS ---- */
+// Rastrea la posición anterior del scroll para saber la dirección
+let lastScrollY = window.scrollY;
+
+// Estado de cada sección: 'hidden' | 'visible'
+const sectionStates = new Map();
+
+// Duración de las animaciones en ms (debe coincidir con los valores CSS)
+const ENTER_DURATION = 700;
+const EXIT_DURATION = 450;
+
+function animateSection(section, state, scrollingDown) {
+  const current = sectionStates.get(section);
+
+  // Si ya está en ese estado, no hacemos nada
+  if (current === state) return;
+  sectionStates.set(section, state);
+
+  const items = section.querySelectorAll('.item');
+  const baseDelay = parseInt(section.dataset.delay || 0);
+
+  // Limpiar clases previas de animación
+  section.classList.remove('entering', 'exiting-down', 'exiting-up');
+  items.forEach(item => item.classList.remove('entering', 'exiting'));
+
+  if (state === 'visible') {
+    // ENTRADA
+    section.classList.add('entering');
+    items.forEach((item, i) => {
+      item.style.animationDelay = (i * 90) + 'ms';
+      item.classList.add('entering');
+      const price = item.querySelector('.price');
+      if (price) price.style.animationDelay = (i * 90 + 200) + 'ms';
+    });
+  } else {
+    // SALIDA — dirección determina hacia dónde sale
+    const exitClass = scrollingDown ? 'exiting-up' : 'exiting-down';
+    section.classList.add(exitClass);
+    items.forEach((item, i) => {
+      const reverseI = items.length - 1 - i;
+      item.style.animationDelay = (reverseI * 40) + 'ms';
+      item.classList.add('exiting');
+    });
+    // Después de salir, volver al estado inicial para la próxima entrada
+    setTimeout(() => {
+      if (sectionStates.get(section) === 'hidden') {
+        section.classList.remove('exiting-down', 'exiting-up');
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(40px)';
+        items.forEach(item => {
+          item.classList.remove('exiting');
+          item.style.opacity = '0';
+          const price = item.querySelector('.price');
+          if (price) price.style.opacity = '0';
+        });
+      }
+    }, EXIT_DURATION + 200);
+  }
+}
+
+const observer = new IntersectionObserver((entries) => {
+  const currentScrollY = window.scrollY;
+  const scrollingDown = currentScrollY >= lastScrollY;
+  lastScrollY = currentScrollY;
+
+  entries.forEach(entry => {
+    const section = entry.target;
+    if (entry.isIntersecting) {
+      animateSection(section, 'visible', scrollingDown);
+    } else {
+      animateSection(section, 'hidden', scrollingDown);
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -60px 0px'
+});
+
+document.querySelectorAll('.section').forEach(s => {
+  sectionStates.set(s, 'hidden');
+  observer.observe(s);
+});
+
+// Actualizar lastScrollY en scroll para dirección correcta
+window.addEventListener('scroll', () => { lastScrollY = window.scrollY; }, { passive: true });
+</script>
+</body>
+</html>
